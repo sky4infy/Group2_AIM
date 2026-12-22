@@ -19,8 +19,8 @@ from preprocessing import (
 MODEL_DIR = ROOT_DIR / "models"
 
 
-def load_saved_models(model_dir=MODEL_DIR):
-    """Load trained classifiers, scalers, and evaluation metrics."""
+def _load_artifacts(model_dir):
+    """Load classifiers, scalers, and evaluation summary from disk."""
     clfs = {}
     scalers = {}
 
@@ -30,8 +30,7 @@ def load_saved_models(model_dir=MODEL_DIR):
 
         if not clf_file.exists() or not sc_file.exists():
             raise FileNotFoundError(
-                f"Missing saved artifacts for '{defect}' in '{model_dir}'. "
-                "Run `python train.py` first."
+                f"Missing saved artifacts for '{defect}' in '{model_dir}'."
             )
 
         clfs[defect] = joblib.load(clf_file)
@@ -44,6 +43,19 @@ def load_saved_models(model_dir=MODEL_DIR):
             eval_summary = json.load(f)
 
     return clfs, scalers, eval_summary
+
+
+def load_saved_models(model_dir=MODEL_DIR):
+    """Load trained classifiers, scalers, and evaluation metrics, retraining if incompatible."""
+    try:
+        return _load_artifacts(model_dir)
+    except (FileNotFoundError, TypeError, ValueError, AttributeError, ModuleNotFoundError, EOFError):
+        # Retrain in the current environment if pre-saved joblib artifacts are missing
+        # or incompatible with the host Python / scikit-learn version.
+        from train import run_training
+
+        run_training()
+        return _load_artifacts(model_dir)
 
 
 def get_risk_tier(prob):
