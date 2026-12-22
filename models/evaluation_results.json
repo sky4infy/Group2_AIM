@@ -1,0 +1,174 @@
+{
+  "dataset_rows": 2000,
+  "features": [
+    "melt_temperature",
+    "mold_temperature",
+    "injection_pressure",
+    "injection_speed",
+    "cooling_time"
+  ],
+  "targets": {
+    "warping": {
+      "label": "Warping",
+      "selected_model": "Random Forest",
+      "train_samples": 1600,
+      "test_samples": 400,
+      "models": {
+        "Random Forest": {
+          "accuracy": 0.7425,
+          "precision": 0.6789,
+          "recall": 0.5211,
+          "f1_score": 0.5896,
+          "confusion_matrix": [
+            [
+              223,
+              35
+            ],
+            [
+              68,
+              74
+            ]
+          ],
+          "feature_importance": {
+            "melt_temperature": 0.308016,
+            "mold_temperature": 0.275139,
+            "injection_pressure": 0.138551,
+            "injection_speed": 0.100845,
+            "cooling_time": 0.177448
+          }
+        },
+        "XGBoost": {
+          "accuracy": 0.7375,
+          "precision": 0.6667,
+          "recall": 0.5211,
+          "f1_score": 0.585,
+          "confusion_matrix": [
+            [
+              221,
+              37
+            ],
+            [
+              68,
+              74
+            ]
+          ],
+          "feature_importance": {
+            "melt_temperature": 0.264923,
+            "mold_temperature": 0.263588,
+            "injection_pressure": 0.154029,
+            "injection_speed": 0.131808,
+            "cooling_time": 0.185653
+          }
+        }
+      }
+    },
+    "shrinkage": {
+      "label": "Shrinkage",
+      "selected_model": "Random Forest",
+      "train_samples": 1600,
+      "test_samples": 400,
+      "models": {
+        "Random Forest": {
+          "accuracy": 0.7425,
+          "precision": 0.6768,
+          "recall": 0.4855,
+          "f1_score": 0.5654,
+          "confusion_matrix": [
+            [
+              230,
+              32
+            ],
+            [
+              71,
+              67
+            ]
+          ],
+          "feature_importance": {
+            "melt_temperature": 0.191743,
+            "mold_temperature": 0.190867,
+            "injection_pressure": 0.353687,
+            "injection_speed": 0.112422,
+            "cooling_time": 0.151281
+          }
+        },
+        "XGBoost": {
+          "accuracy": 0.7325,
+          "precision": 0.6449,
+          "recall": 0.5,
+          "f1_score": 0.5633,
+          "confusion_matrix": [
+            [
+              224,
+              38
+            ],
+            [
+              69,
+              69
+            ]
+          ],
+          "feature_importance": {
+            "melt_temperature": 0.192541,
+            "mold_temperature": 0.190671,
+            "injection_pressure": 0.306477,
+            "injection_speed": 0.144342,
+            "cooling_time": 0.165969
+          }
+        }
+      }
+    },
+    "incomplete_filling": {
+      "label": "Incomplete Filling",
+      "selected_model": "Random Forest",
+      "train_samples": 1600,
+      "test_samples": 400,
+      "models": {
+        "Random Forest": {
+          "accuracy": 0.7525,
+          "precision": 0.6949,
+          "recall": 0.3361,
+          "f1_score": 0.453,
+          "confusion_matrix": [
+            [
+              260,
+              18
+            ],
+            [
+              81,
+              41
+            ]
+          ],
+          "feature_importance": {
+            "melt_temperature": 0.23405,
+            "mold_temperature": 0.146875,
+            "injection_pressure": 0.289392,
+            "injection_speed": 0.197454,
+            "cooling_time": 0.132229
+          }
+        },
+        "XGBoost": {
+          "accuracy": 0.7225,
+          "precision": 0.5873,
+          "recall": 0.3033,
+          "f1_score": 0.4,
+          "confusion_matrix": [
+            [
+              252,
+              26
+            ],
+            [
+              85,
+              37
+            ]
+          ],
+          "feature_importance": {
+            "melt_temperature": 0.237435,
+            "mold_temperature": 0.159344,
+            "injection_pressure": 0.255879,
+            "injection_speed": 0.193872,
+            "cooling_time": 0.153469
+          }
+        }
+      }
+    }
+  }
+}
