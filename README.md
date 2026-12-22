@@ -1,5 +1,9 @@
 # AI-Based Optimization of Injection Molding
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://injection-molding-optimizer.streamlit.app/)
+
+**Live Application:** https://injection-molding-optimizer.streamlit.app/
+
 ## 1. Project Introduction
 **AI-Based Optimization of Injection Molding** is a B.Tech college Artificial Intelligence and Machine Learning prototype designed to predict common plastic injection molding defects—**Warping**, **Shrinkage**, and **Incomplete Filling**—from five key manufacturing process parameters and recommend improved operating settings using bounded mathematical optimization.
 
@@ -64,6 +68,8 @@ Because a standardized public dataset containing all five required process param
 | `shrinkage` | Target (`0`/`1`) | `690 / 2000` (`34.5%`) | Low packing pressure, high melt/mold temp, short cooling time |
 | `incomplete_filling` | Target (`0`/`1`) | `609 / 2000` (`30.4%`) | Low melt/mold temp, low injection pressure, low injection speed |
 
+![Defect Occurrence Overview](assets/defect_overview.png)
+
 ---
 
 ## 6. ML Model Information
@@ -78,6 +84,8 @@ Both **Random Forest** and **XGBoost** are trained and compared per defect, with
 | **Incomplete Filling** | Random Forest | `0.7525` / `0.4530` | `0.7225` / `0.4000` |
 
 All evaluation metrics, confusion matrices, and feature importances are stored in `models/evaluation_results.json` and rendered dynamically in the **Model Evaluation** section of the app.
+
+![Model Comparison and Feature Importance](assets/model_evaluation.png)
 
 ---
 
