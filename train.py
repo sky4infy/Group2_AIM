@@ -34,7 +34,7 @@ def create_candidates(seed=17):
         max_depth=8,
         min_samples_split=6,
         random_state=seed,
-        n_jobs=-1,
+        n_jobs=1,
     )
     xgb_clf = XGBClassifier(
         n_estimators=160,
@@ -44,7 +44,7 @@ def create_candidates(seed=17):
         colsample_bytree=0.8,
         eval_metric="logloss",
         random_state=seed,
-        n_jobs=-1,
+        n_jobs=1,
     )
     return {"Random Forest": rf_clf, "XGBoost": xgb_clf}
 
